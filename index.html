@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qazaqstan Qylmys Statistikasy | Қазақстан Қылмыс Статистикасы</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --dark-gold: #B8941F;
+            --light-gold: #F4E4BC;
+            --deep-blue: #0A1628;
+            --navy-blue: #1A2B4A;
+            --accent-blue: #2C4A6E;
+            --white: #FFFFFF;
+            --light-gray: #E8E8E8;
+            --danger-red: #DC3545;
+            --success-green: #28A745;
+            --warning-orange: #FFC107;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Noto Sans', sans-serif;
+            background: var(--deep-blue);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--primary-gold);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .emblem {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--deep-blue);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            border: 3px solid var(--white);
+        }
+
+        .logo-text h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            color: var(--primary-gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo-text span {
+            font-size: 0.8rem;
+            color: var(--light-gray);
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: width 0.3s;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 90px;
+            height: 85vh;
+            background: linear-gradient(135deg, rgba(10,22,40,0.9), rgba(26,43,74,0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%230A1628" width="1200" height="600"/><path fill="%231A2B4A" opacity="0.5" d="M0 300L50 325L100 300L150 275L200 300L250 325L300 300L350 275L400 300L450 325L500 300L550 275L600 300L650 325L700 300L750 275L800 300L850 325L900 300L950 275L1000 300L1050 325L1100 300L1150 275L1200 300V600H0V300Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 50px,
+                rgba(212, 175, 55, 0.03) 50px,
+                rgba(212, 175, 55, 0.03) 51px
+            );
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 2rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid var(--primary-gold);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            color: var(--primary-gold);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .hero h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--white), var(--primary-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--light-gray);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 1.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+            border-color: var(--primary-gold);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+            font-family: 'Cinzel', serif;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--light-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+        }
+
+        .section-title p {
+            color: var(--light-gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .chart-container {
+            background: rgba(26, 43, 74, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .chart-container:hover {
+            border-color: var(--primary-gold);
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.1);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .chart-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .chart-title i {
+            color: var(--primary-gold);
+        }
+
+        .chart-badge {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--primary-gold);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+        }
+
+        /* Stats Cards */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, rgba(26,43,74,0.8), rgba(44,74,110,0.6));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary-gold);
+        }
+
+        .info-card:hover {
+            transform: translateX(5px);
+            box-shadow: -5px 5px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .info-card.danger::before { background: var(--danger-red); }
+        .info-card.success::before { background: var(--success-green); }
+        .info-card.warning::before { background: var(--warning-orange); }
+
+        .info-icon {
+            font-size: 2rem;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .info-card.danger .info-icon { color: var(--danger-red); }
+        .info-card.success .info-icon { color: var(--success-green); }
+        .info-card.warning .info-icon { color: var(--warning-orange); }
+
+        .info-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-family: 'Cinzel', serif;
+        }
+
+        .info-label {
+            font-size: 0.9rem;
+            color: var(--light-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-change {
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .positive { color: var(--success-green); }
+        .negative { color: var(--danger-red); }
+
+        /* Map Section */
+        .map-section {
+            background: linear-gradient(180deg, var(--navy-blue), var(--deep-blue));
+            position: relative;
+        }
+
+        .map-container {
+            background: rgba(10, 22, 40, 0.8);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kazakhstan-map {
+            width: 100%;
+            height: 500px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500"><rect fill="%230A1628" width="1000" height="500"/><path fill="%231A2B4A" stroke="%23D4AF37" stroke-width="2" d="M150,200 Q200,150 300,180 T500,160 T700,180 T850,200 L800,300 Q700,350 600,320 T400,340 T200,320 Z" opacity="0.6"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            position: relative;
+        }
+
+        .region-markers {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .region-marker {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-gold);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+            animation: blink 2s infinite;
+            transition: transform 0.3s;
+        }
+
+        .region-marker:hover {
+            transform: scale(1.5);
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .region-tooltip {
+            position: absolute;
+            background: rgba(10, 22, 40, 0.95);
+            border: 1px solid var(--primary-gold);
+            padding: 1rem;
+            border-radius: 8px;
+            display: none;
+            z-index: 100;
+            min-width: 200px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Data Table */
+        .table-container {
+            background: rgba(26, 43, 74, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 3rem;
+        }
+
+        .table-header {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            color: var(--primary-gold);
+        }
+
+        .table-filters {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--primary-gold);
+            color: var(--primary-gold);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary-gold);
+            color: var(--deep-blue);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1.2rem 2rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        th {
+            background: rgba(10, 22, 40, 0.8);
+            color: var(--primary-gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        tr:hover {
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .trend-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .trend-down {
+            background: rgba(40, 167, 69, 0.2);
+            color: var(--success-green);
+        }
+
+        .trend-up {
+            background: rgba(220, 53, 69, 0.2);
+            color: var(--danger-red);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(10, 22, 40, 0.95);
+            border-top: 2px solid var(--primary-gold);
+            padding: 3rem 0 2rem;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: var(--light-gray);
+            text-decoration: none;
+            line-height: 2;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--light-gray);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 2rem; }
+            .hero-stats { grid-template-columns: 1fr; }
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .nav-menu { display: none; }
+            .section-title h3 { font-size: 1.8rem; }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary-gold);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--deep-blue);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-gold);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--dark-gold);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="emblem">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Qazaqstan</h1>
+                    <span>Қылмыс Статистикасы</span>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#dashboard">Бақылау тақтасы</a></li>
+                <li><a href="#analytics">Аналитика</a></li>
+                <li><a href="#regions">Аймақтар</a></li>
+                <li><a href="#reports">Есептер</a></li>
+                <li><a href="#about">Туралы</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-chart-line"></i> 2024 Жылғы Жаңартылған Деректер
+            </div>
+            <h2>Қазақстан Республикасының Қылмыстық Статистикасы</h2>
+            <p>Мемлекеттік статистика деректеріне негізделген ақпараттық аналитикалық портал. 
+               Қылмыс түрлері, аймақтық таралу және уақыттық динамиканы визуалды талдау.</p>
+            
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalCrimes">132,778</div>
+                    <div class="stat-label">2024 Жылғы Қылмыстар</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="crimeRate">45.6</div>
+                    <div class="stat-label">Қылмыс Индексі</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="safetyRank">75</div>
+                    <div class="stat-label">Әлемдік Қауіпсіздік Рейтингі</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Dashboard -->
+    <section id="dashboard" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h3>Негізгі Көрсеткіштер</h3>
+                <p>Қазақстан бойынша қылмыс статистикасының жүйелендірленген деректері</p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="stats-row">
+                <div class="info-card success">
+                    <i class="fas fa-arrow-down info-icon"></i>
+                    <div class="info-value">-5.3%</div>
+                    <div class="info-label">Жалпы қылмыс деңгейінің өзгерісі</div>
+                    <div class="info-change positive">
+                        <i class="fas fa-check-circle"></i> 2023-2024 жылдар аралығында
+                    </div>
+                </div>
+                <div class="info-card warning">
+                    <i class="fas fa-laptop-code info-icon"></i>
+                    <div class="info-value">+12.4%</div>
+                    <div class="info-label">Киберқылмыс өсімі</div>
+                    <div class="info-change negative">
+                        <i class="fas fa-exclamation-triangle"></i> Өсу үрдісі
+                    </div>
+                </div>
+                <div class="info-card danger">
+                    <i class="fas fa-users info-icon"></i>
+                    <div class="info-value">4.8</div>
+                    <div class="info-label">Адам өлтіру (100,000-ға)</div>
+                    <div class="info-change positive">
+                        <i class="fas fa-arrow-down"></i> 1996 жылдан бері төмендеуде
+                    </div>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-shield-alt info-icon"></i>
+                    <div class="info-value">54.4</div>
+                    <div class="info-label">Қауіпсіздік индексі</div>
+                    <div class="info-change positive">
+                        <i class="fas fa-globe"></i> Numbeo 2024
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="dashboard-grid">
+                <!-- Crime Trends Chart -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <i class="fas fa-chart-area"></i>
+                            Жылдық Динамика
+                        </div>
+                        <span class="chart-badge">2015-2024</span>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Crime Types Chart -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <i class="fas fa-chart-pie"></i>
+                            Қылмыс Түрлері
+                        </div>
+                        <span class="chart-badge">2024</span>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="typeChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Regional Chart -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <i class="fas fa-map-marked-alt"></i>
+                            Аймақтар Бойынша
+                        </div>
+                        <span class="chart-badge">ТОП-5</span>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="regionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Monthly Chart -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <i class="fas fa-calendar-alt"></i>
+                            Айлық Динамика
+                        </div>
+                        <span class="chart-badge">2024</span>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Table -->
+            <div class="table-container">
+                <div class="table-header">
+                    <div class="table-title">
+                        <i class="fas fa-table"></i> Аймақтар Бойынша Деталды Статистика
+                    </div>
+                    <div class="table-filters">
+                        <button class="filter-btn active" onclick="filterTable('all')">Барлығы</button>
+                        <button class="filter-btn" onclick="filterTable('high')">Жоғары</button>
+                        <button class="filter-btn" onclick="filterTable('low')">Төмен</button>
+                    </div>
+                </div>
+                <table id="regionTable">
+                    <thead>
+                        <tr>
+                            <th>Аймақ</th>
+                            <th>Жалпы Қылмыс</th>
+                            <th>Ауыр Қылмыс</th>
+                            <th>Өзгеріс (%)</th>
+                            <th>Күйі</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Алматы қаласы</strong></td>
+                            <td>28,450</td>
+                            <td>3,240</td>
+                            <td><span class="trend-indicator trend-down"><i class="fas fa-arrow-down"></i> -8.2%</span></td>
+                            <td>Төмендеуде</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Астана қаласы</strong></td>
+                            <td>15,230</td>
+                            <td>1,890</td>
+                            <td><span class="trend-indicator trend-down"><i class="fas fa-arrow-down"></i> -6.5%</span></td>
+                            <td>Төмендеуде</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Шымкент қаласы</strong></td>
+                            <td>12,340</td>
+                            <td>1,560</td>
+                            <td><span class="trend-indicator trend-down"><i class="fas fa-arrow-down"></i> -16.8%</span></td>
+                            <td>Төмендеуде</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Қарағанды облысы</strong></td>
+                            <td>9,870</td>
+                            <td>1,230</td>
+                            <td><span class="trend-indicator trend-down"><i class="fas fa-arrow-down"></i> -4.3%</span></td>
+                            <td>Төмендеуде</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Алматы облысы</strong></td>
+                            <td>8,650</td>
+                            <td>980</td>
+                            <td><span class="trend-indicator trend-down"><i class="fas fa-arrow-down"></i> -5.1%</span></td>
+                            <td>Төмендеуде</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ақтөбе облысы</strong></td>
+                            <td>7,230</td>
+                            <td>890</td>
+                            <td><span class="trend-indicator trend-up"><i class="fas fa-arrow-up"></i> +2.1%</span></td>
+                            <td>Өсімде</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Батыс Қазақстан облысы</strong></td>
+                            <td>6,120</td>
+                            <td>760</td>
+                            <td><span class="trend-indicator trend-down"><i class="fas fa-arrow-down"></i> -3.8%</span></td>
+                            <td>Төмендеуде</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Түркістан облысы</strong></td>
+                            <td>5,890</td>
+                            <td>720</td>
+                            <td><span class="trend-indicator trend-down"><i class="fas fa-arrow-down"></i> -16.8%</span></td>
+                            <td>Төмендеуде</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="regions" class="section map-section">
+        <div class="container">
+            <div class="section-title">
+                <h3>Аймақтық Талдау</h3>
+                <p>Қазақстан облыстары бойынша қылмыс статистикасының карталық көрсетілімі</p>
+            </div>
+            
+            <div class="map-container">
+                <div class="kazakhstan-map">
+                    <div class="region-markers">
+                        <div class="region-marker" style="top: 30%; left: 20%;" data-region="west" onclick="showRegionData('Батыс Қазақстан')"></div>
+                        <div class="region-marker" style="top: 25%; left: 35%;" data-region="north" onclick="showRegionData('Солтүстік Қазақстан')"></div>
+                        <div class="region-marker" style="top: 40%; left: 45%;" data-region="central" onclick="showRegionData('Астана')"></div>
+                        <div class="region-marker" style="top: 60%; left: 40%;" data-region="south" onclick="showRegionData('Түркістан')"></div>
+                        <div class="region-marker" style="top: 50%; left: 60%;" data-region="east" onclick="showRegionData('Шығыс Қазақстан')"></div>
+                        <div class="region-marker" style="top: 70%; left: 55%;" data-region="almaty" onclick="showRegionData('Алматы')"></div>
+                    </div>
+                </div>
+                <div class="region-tooltip" id="tooltip"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Section -->
+    <section id="analytics" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h3>Тереңдетілген Аналитика</h3>
+                <p>Қылмыс түрлері бойынша деталды талдау және болжамдар</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="chart-container" style="grid-column: span 2;">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <i class="fas fa-balance-scale"></i>
+                            Қылмыс Санатының Динамикасы
+                        </div>
+                    </div>
+                    <div class="chart-wrapper" style="height: 400px;">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <i class="fas fa-clock"></i>
+                            Уақыт Бойынша Таралуы
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="timeChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <i class="fas fa-user-shield"></i>
+                            Ашылу Деңгейі
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="clearanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Дереккөздер</h4>
+                    <p>• Қазақстан Республикасы Ұлттық Статистика Бюросы</p>
+                    <p>• Ішкі Істер Министрлігі</p>
+                    <p>• БҰҰ Қылмыс және есірткі жөніндегі басқарма</p>
+                    <p>• Numbeo Global Safety Index</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Байланыс</h4>
+                    <p><i class="fas fa-envelope"></i> info@qazaqstat.kz</p>
+                    <p><i class="fas fa-phone"></i> +7 (7172) 123-456</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Астана қаласы, Қазақстан</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Құқықтық Ақпарат</h4>
+                    <p>Барлық деректер мемлекеттік статистика органдарының ресми мәліметтеріне негізделген. 
+                       Соңғы жаңартылу: 2024 жыл.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Qazaqstan Crime Statistics Portal. Барлық құқықтар қорғалған.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Chart Configuration
+        Chart.defaults.color = '#E8E8E8';
+        Chart.defaults.borderColor = 'rgba(212, 175, 55, 0.1)';
+        Chart.defaults.font.family = "'Montserrat', sans-serif";
+
+        // 1. Trend Chart (Yearly)
+        const trendCtx = document.getElementById('trendChart').getContext('2d');
+        const trendChart = new Chart(trendCtx, {
+            type: 'line',
+            data: {
+                labels: ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024'],
+                datasets: [{
+                    label: 'Жалпы қылмыс саны',
+                    data: [185000, 178000, 172000, 165000, 158000, 145000, 148000, 142000, 140272, 132778],
+                    borderColor: '#D4AF37',
+                    backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#D4AF37',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 6,
+                    pointHoverRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(10, 22, 40, 0.9)',
+                        titleColor: '#D4AF37',
+                        bodyColor: '#fff',
+                        borderColor: '#D4AF37',
+                        borderWidth: 1,
+                        padding: 12,
+                        displayColors: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        grid: {
+                            color: 'rgba(212, 175, 55, 0.05)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        // 2. Crime Types Pie Chart
+        const typeCtx = document.getElementById('typeChart').getContext('2d');
+        const typeChart = new Chart(typeCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Ұрлық', 'Алаяқтық', 'Дене жарақаты', 'Бұзақылық', 'Басқа'],
+                datasets: [{
+                    data: [35, 25, 15, 12, 13],
+                    backgroundColor: [
+                        '#D4AF37',
+                        '#2C4A6E',
+                        '#B8941F',
+                        '#1A2B4A',
+                        '#4A6FA5'
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '60%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            usePointStyle: true,
+                            pointStyle: 'circle'
+                        }
+                    }
+                }
+            }
+        });
+
+        // 3. Regional Bar Chart
+        const regionCtx = document.getElementById('regionChart').getContext('2d');
+        const regionChart = new Chart(regionCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Алматы', 'Астана', 'Шымкент', 'Қарағанды', 'Алматы обл.'],
+                datasets: [{
+                    label: 'Қылмыс саны',
+                    data: [28450, 15230, 12340, 9870, 8650],
+                    backgroundColor: [
+                        'rgba(212, 175, 55, 0.8)',
+                        'rgba(212, 175, 55, 0.6)',
+                        'rgba(212, 175, 55, 0.5)',
+                        'rgba(212, 175, 55, 0.4)',
+                        'rgba(212, 175, 55, 0.3)'
+                    ],
+                    borderColor: '#D4AF37',
+                    borderWidth: 1,
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(212, 175, 55, 0.05)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        // 4. Monthly Chart
+        const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
+        const monthlyChart = new Chart(monthlyCtx, {
+            type: 'line',
+            data: {
+                labels: ['Қаң', 'Ақп', 'Нау', 'Сәу', 'Мам', 'Мау', 'Шіл', 'Там', 'Қыр', 'Қаз', 'Қар', 'Жел'],
+                datasets: [{
+                    label: '2024',
+                    data: [11500, 10800, 11200, 10500, 11100, 11800, 12500, 12200, 11400, 10900, 10600, 10200],
+                    borderColor: '#D4AF37',
+                    backgroundColor: 'transparent',
+                    borderWidth: 2,
+                    tension: 0.4
+                }, {
+                    label: '2023',
+                    data: [12200, 11500, 11800, 11200, 11600, 12400, 13100, 12800, 12100, 11500, 11200, 10800],
+                    borderColor: '#4A6FA5',
+                    backgroundColor: 'transparent',
+                    borderWidth: 2,
+                    borderDash: [5, 5],
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                },
+                scales: {
+                    y: {
+                        grid: {
+                            color: 'rgba(212, 175, 55, 0.05)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        // 5. Category Chart (Stacked Bar)
+        const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+        const categoryChart = new Chart(categoryCtx, {
+            type: 'bar',
+            data: {
+                labels: ['2019', '2020', '2021', '2022', '2023', '2024'],
+                datasets: [{
+                    label: 'Ауыр қылмыс',
+                    data: [18500, 17200, 16800, 15900, 15200, 14100],
+                    backgroundColor: '#DC3545',
+                    borderRadius: 3
+                }, {
+                    label: 'Орташа қылмыс',
+                    data: [45000, 42000, 43500, 41000, 40500, 38500],
+                    backgroundColor: '#FFC107',
+                    borderRadius: 3
+                }, {
+                    label: 'Жеңіл қылмыс',
+                    data: [94500, 85800, 87700, 85100, 84572, 80178],
+                    backgroundColor: '#28A745',
+                    borderRadius: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        stacked: true,
+                        grid: {
+                            display: false
+                        }
+                    },
+                    y: {
+                        stacked: true,
+                        grid: {
+                            color: 'rgba(212, 175, 55, 0.05)'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+        // 6. Time Distribution Chart
+        const timeCtx = document.getElementById('timeChart').getContext('2d');
+        const timeChart = new Chart(timeCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Таңғы', 'Түскі', 'Күндізгі', 'Кешкі', 'Түнгі', 'Таңертеңгі'],
+                datasets: [{
+                    label: 'Қылмыс уақыты',
+                    data: [15, 25, 20, 30, 45, 20],
+                    backgroundColor: 'rgba(212, 175, 55, 0.2)',
+                    borderColor: '#D4AF37',
+                    pointBackgroundColor: '#D4AF37',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#D4AF37'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: {
+                            color: 'rgba(212, 175, 55, 0.1)'
+                        },
+                        grid: {
+                            color: 'rgba(212, 175, 55, 0.1)'
+                        },
+                        pointLabels: {
+                            color: '#E8E8E8'
+                        }
+                    }
+                }
+            }
+        });
+
+        // 7. Clearance Rate Chart
+        const clearanceCtx = document.getElementById('clearanceChart').getContext('2d');
+        const clearanceChart = new Chart(clearanceCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Адам өлтіру', 'Ұрлық', 'Алаяқтық', 'Бұзақылық', 'Басқа'],
+                datasets: [{
+                    label: 'Ашылу деңгейі (%)',
+                    data: [92, 45, 38, 65, 55],
+                    backgroundColor: [
+                        'rgba(40, 167, 69, 0.8)',
+                        'rgba(255, 193, 7, 0.8)',
+                        'rgba(255, 193, 7, 0.8)',
+                        'rgba(40, 167, 69, 0.6)',
+                        'rgba(255, 193, 7, 0.6)'
+                    ],
+                    borderColor: '#D4AF37',
+                    borderWidth: 1,
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        max: 100,
+                        grid: {
+                            color: 'rgba(212, 175, 55, 0.05)'
+                        }
+                    },
+                    y: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        // Table Filter Function
+        function filterTable(type) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filter logic would go here
+            console.log('Filtering by:', type);
+        }
+
+        // Region Marker Interaction
+        function showRegionData(region) {
+            alert(`${region} облысы бойынша толық статистика көрсетілуде...`);
+        }
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animate numbers on load
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            const range = end - start;
+            const minTimer = 50;
+            let stepTime = Math.abs(Math.floor(duration / range));
+            stepTime = Math.max(stepTime, minTimer);
+            let startTime = new Date().getTime();
+            let endTime = startTime + duration;
+            let timer;
+          
+            function run() {
+                let now = new Date().getTime();
+                let remaining = Math.max((endTime - now) / duration, 0);
+                let value = Math.round(end - (remaining * range));
+                obj.innerHTML = value.toLocaleString();
+                if (value == end) {
+                    clearInterval(timer);
+                }
+            }
+            
+            timer = setInterval(run, stepTime);
+            run();
+        }
+
+        // Trigger animations when page loads
+        window.addEventListener('load', () => {
+            animateValue('totalCrimes', 0, 132778, 2000);
+            animateValue('crimeRate', 0, 45.6, 2000);
+            animateValue('safetyRank', 0, 75, 2000);
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.chart-container, .info-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
